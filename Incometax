@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>সহজ আয়কর রিটার্ন ফরম — বাংলা</title>
+  <!-- Bootstrap CDN for quick layout -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f6f8fb; font-family: "Noto Sans Bengali", "Helvetica", Arial, sans-serif; }
+    .card { border-radius: 12px; }
+    label { font-weight:600; }
+    .small-muted { font-size:0.9rem; color:#6b7280; }
+    @media print {
+      .no-print { display:none !important; }
+      body { background:white; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">সহজ আয়কর রিটার্ন ফরম</h2>
+      <div class="text-end small-muted">GitHub Pages-এর জন্য প্রস্তুত • ক্লায়েন্ট-সাইড</div>
+    </div>
+
+    <div class="card p-4 mb-3">
+      <h5>ব্যক্তিগত তথ্য</h5>
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label>নাম</label>
+          <input id="name" class="form-control" placeholder="আপনার পূর্ণ নাম" />
+        </div>
+        <div class="col-md-4">
+          <label>পাসপোর্ট/জাতীয় আইডি</label>
+          <input id="nid" class="form-control" placeholder="NID বা Passport" />
+        </div>
+        <div class="col-md-4">
+          <label>টিন (TIN) / টিন নেই?</label>
+          <input id="tin" class="form-control" placeholder="যদি থাকে" />
+        </div>
+
+        <div class="col-md-4">
+          <label>ঠিকানা</label>
+          <input id="address" class="form-control" placeholder="আপনার ঠিকানা" />
+        </div>
+        <div class="col-md-4">
+          <label>মোবাইল/ইমেইল</label>
+          <input id="contact" class="form-control" placeholder="মোবাইল বা ইমেইল" />
+        </div>
+        <div class="col-md-4">
+          <label>অ্যাসেসমেন্ট বছর</label>
+          <input id="year" class="form-control" placeholder="যেমন: ২০২৪-২০২৫" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-4 mb-3">
+      <h5>আয় (Income)</h5>
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label>কর্মচারী বেতন (Salary)</label>
+          <input type="number" min="0" id="income_salary" class="form-control" value="0" />
+        </div>
+        <div class="col-md-4">
+          <label>ব্যবসা/পেশা আয় (Business/Profession)</label>
+          <input type="number" min="0" id="income_business" class="form-control" value="0" />
+        </div>
+        <div class="col-md-4">
+          <label>পুজিঘাট/ক্যাপিটাল গেইন (Capital gains)</label>
+          <input type="number" min="0" id="income_capital" class="form-control" value="0" />
+        </div>
+        <div class="col-md-4">
+          <label>ভাড়া/ইন্টারেস্ট/অন্যান্য (Rent/Interest/Other)</label>
+          <input type="number" min="0" id="income_other" class="form-control" value="0" />
+        </div>
+        <div class="col-md-4">
+          <label>মোট আয় (auto)</label>
+          <input type="number" readonly id="total_income" class="form-control" value="0" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-4 mb-3">
+      <h5>ছাড় / ডিডাকশন (Deductions)</h5>
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label>অনুমোদিত বিনিয়োগ/সঞ্চয়</label>
+          <input type="number" min="0" id="ded_invest" class="form-control" value="0" />
+        </div>
+        <div class="col-md-4">
+          <label>চিকিৎসা/শিক্ষা/অন্যান্য</label>
+          <input type="number" min="0" id="ded_other" class="form-control" value="0" />
+        </div>
+        <div class="col-md-4">
+          <label>মোট ছাড় (auto)</label>
+          <input type="number" readonly id="total_deduction" class="form-control" value="0" />
+        </div>
+
+        <div class="col-md-4 mt-2">
+          <label>ট্যাক্সেবল আয় (মোট আয় − মোট ছাড়)</label>
+          <input type="number" readonly id="taxable_income" class="form-control" value="0" />
+          <div class="small-muted">নোট: ট্যাক্স ক্লক বা রেট স্বয়ংক্রিয়ভাবে এখানে প্রয়োগ করা হয়নি।</div>
+        </div>
+
+        <div class="col-md-8 mt-2">
+          <label>অতিরিক্ত নোট (Office use / Comments)</label>
+          <textarea id="notes" rows="3" class="form-control" placeholder="যদি প্রয়োজন লিখুন"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-4 mb-3">
+      <h5>ফাইলিং (ফরম এ্যাকশন)</h5>
+      <div class="d-flex gap-2 flex-wrap no-print">
+        <button class="btn btn-primary" id="btnSaveJson">JSON হিসেবে সেভ</button>
+        <button class="btn btn-success" id="btnDownloadPdf">PDF ডাউনলোড (প্রিন্ট)</button>
+        <button class="btn btn-outline-secondary" id="btnPrint">পেজ প্রিন্ট</button>
+        <button class="btn btn-outline-info" id="btnReset">ফরম রিসেট</button>
+      </div>
+
+      <div class="mt-3">
+        <h6>পূরনকৃত ফর্ম (প্রাকদর্শন)</h6>
+        <div id="preview" class="border p-3 bg-white"></div>
+      </div>
+    </div>
+
+    <footer class="text-center small-muted mb-4">
+      তৈরি — সহজ ফরম টেমপ্লেট • আপনার লোকাল আইন/নির্দেশনানুযায়ী ব্যবহার করুন।
+    </footer>
+  </div>
+
+  <!-- libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- html2pdf for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    // helper to get number safely
+    function num(id){ return Math.max(0, Number(document.getElementById(id).value) || 0); }
+
+    function updateCalc(){
+      const salary = num('income_salary');
+      const business = num('income_business');
+      const capital = num('income_capital');
+      const other = num('income_other');
+      const totalIncome = salary + business + capital + other;
+      document.getElementById('total_income').value = totalIncome;
+
+      const dedInv = num('ded_invest');
+      const dedOther = num('ded_other');
+      const totalDed = dedInv + dedOther;
+      document.getElementById('total_deduction').value = totalDed;
+
+      const taxable = Math.max(0, totalIncome - totalDed);
+      document.getElementById('taxable_income').value = taxable;
+
+      renderPreview();
+    }
+
+    function renderPreview(){
+      const p = document.getElementById('preview');
+      const data = collectData();
+      p.innerHTML = `
+        <div style="font-family:inherit;">
+          <h5 style="margin:0 0 .5rem 0;">আয়কর রিটার্ন (প্রাকদর্শন)</h5>
+          <div><strong>নাম:</strong> ${escapeHtml(data.name)}</div>
+          <div><strong>NID/TIN:</strong> ${escapeHtml(data.nid)} ${data.tin ? ' | TIN: '+escapeHtml(data.tin):''}</div>
+          <div><strong>ঠিকানা:</strong> ${escapeHtml(data.address)}</div>
+          <div><strong>মোবাইল/ইমেইল:</strong> ${escapeHtml(data.contact)}</div>
+          <div><strong>অ্যাসেসমেন্ট বছর:</strong> ${escapeHtml(data.year)}</div>
+          <hr/>
+          <div><strong>মোট আয়:</strong> ৳ ${numberWithCommas(data.total_income)}</div>
+          <div style="margin-left:8px;">
+            <div>বেতন: ৳ ${numberWithCommas(data.income_salary)} , ব্যবসা: ৳ ${numberWithCommas(data.income_business)}</div>
+            <div>ক্যাপিটাল: ৳ ${numberWithCommas(data.income_capital)} , অন্যান্য: ৳ ${numberWithCommas(data.income_other)}</div>
+          </div>
+          <div><strong>মোট ছাড়:</strong> ৳ ${numberWithCommas(data.total_deduction)}</div>
+          <div><strong>ট্যাক্সেবল আয়:</strong> ৳ ${numberWithCommas(data.taxable_income)}</div>
+          <hr/>
+          <div><strong>নোট:</strong> ${escapeHtml(data.notes)}</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(s){
+      return String(s || '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\\n','<br>');
+    }
+
+    function numberWithCommas(x){
+      return Number(x).toLocaleString('en-IN');
+    }
+
+    function collectData(){
+      return {
+        name: document.getElementById('name').value,
+        nid: document.getElementById('nid').value,
+        tin: document.getElementById('tin').value,
+        address: document.getElementById('address').value,
+        contact: document.getElementById('contact').value,
+        year: document.getElementById('year').value,
+
+        income_salary: num('income_salary'),
+        income_business: num('income_business'),
+        income_capital: num('income_capital'),
+        income_other: num('income_other'),
+        total_income: num('total_income'),
+
+        ded_invest: num('ded_invest'),
+        ded_other: num('ded_other'),
+        total_deduction: num('total_deduction'),
+        taxable_income: num('taxable_income'),
+
+        notes: document.getElementById('notes').value
+      };
+    }
+
+    // save JSON to file
+    document.getElementById('btnSaveJson').addEventListener('click', function(){
+      updateCalc();
+      const data = collectData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = (data.name?data.name.replace(/\s+/g,'_'):'return') + '_tax_form.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // download PDF
+    document.getElementById('btnDownloadPdf').addEventListener('click', function(){
+      updateCalc();
+      // prepare a printable element
+      const printEl = document.createElement('div');
+      printEl.style.padding = '20px';
+      printEl.style.background = 'white';
+      printEl.style.maxWidth = '800px';
+      printEl.innerHTML = document.getElementById('preview').innerHTML;
+      // add header
+      const header = document.createElement('div');
+      header.innerHTML = '<h3 style="margin-bottom:.5rem">আয়কর রিটার্ন (ফরম)</h3><hr/>';
+      printEl.prepend(header);
+
+      const opt = {
+        margin:       0.4,
+        filename:     (document.getElementById('name').value || 'tax_form') + '.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(printEl).save();
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', function(){ updateCalc(); window.print(); });
+    document.getElementById('btnReset').addEventListener('click', function(){ if(confirm('ফরম রিসেট করবেন?')) { document.querySelectorAll('input[type="number"]').forEach(i=>i.value=0); document.querySelectorAll('input[type="text"], textarea').forEach(i=>i.value=''); updateCalc(); } });
+
+    // attach listeners for automatic calc
+    ['income_salary','income_business','income_capital','income_other','ded_invest','ded_other'].forEach(id=>{
+      document.getElementById(id).addEventListener('input', updateCalc);
+    });
+
+    // init
+    updateCalc();
+  </script>
+</body>
+</html>
